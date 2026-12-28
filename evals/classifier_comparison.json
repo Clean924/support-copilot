@@ -1,0 +1,29 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "tfidf": {
+    "bitext_test": {
+      "macro_f1": 0.9929,
+      "accuracy": 0.9938,
+      "mean_confidence": 0.9691
+    },
+    "paraphrase_set": {
+      "macro_f1": 0.2652,
+      "accuracy": 0.35,
+      "mean_confidence": 0.5458
+    }
+  },
+  "embedding": {
+    "bitext_test": {
+      "macro_f1": 0.9953,
+      "accuracy": 0.9957,
+      "mean_confidence": 0.9826
+    },
+    "paraphrase_set": {
+      "macro_f1": 0.6032,
+      "accuracy": 0.7,
+      "mean_confidence": 0.74
+    },
+    "train_seconds_including_encoding": 208.01
+  },
+  "note": "Paraphrase set is hand-written (20 examples) to probe distribution shift; Bitext test scores are optimistic because the dataset is synthetic."
+}

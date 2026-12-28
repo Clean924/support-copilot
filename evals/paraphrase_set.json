@@ -1,0 +1,22 @@
+[
+  {"text": "Where is my package? It was supposed to arrive yesterday.", "intent": "track_order"},
+  {"text": "I need to stop this order before it ships, please.", "intent": "cancel_order"},
+  {"text": "Can I swap the item I just bought for a different size?", "intent": "change_order"},
+  {"text": "I'd like to buy this, how do I complete the purchase?", "intent": "place_order"},
+  {"text": "My card was charged twice for the same thing.", "intent": "payment_issue"},
+  {"text": "Which payment options do you accept?", "intent": "check_payment_methods"},
+  {"text": "How long do refunds usually take to show up?", "intent": "check_refund_policy"},
+  {"text": "I returned the item last week but still no money back.", "intent": "track_refund"},
+  {"text": "This product arrived broken and I'm really unhappy.", "intent": "complaint"},
+  {"text": "Just wanted to say the delivery driver was great.", "intent": "review"},
+  {"text": "I can't log in, it keeps saying my password is wrong.", "intent": "recover_password"},
+  {"text": "Please close my account and delete my data.", "intent": "delete_account"},
+  {"text": "I moved house, can you send it to my new place instead?", "intent": "change_shipping_address"},
+  {"text": "What are the delivery choices and how much do they cost?", "intent": "delivery_options"},
+  {"text": "How many days will shipping take to Singapore?", "intent": "delivery_period"},
+  {"text": "I need a copy of the bill for my expenses.", "intent": "get_invoice"},
+  {"text": "Is there a fee if I cancel my subscription early?", "intent": "check_cancellation_fee"},
+  {"text": "Stop sending me promotional emails please.", "intent": "newsletter_subscription"},
+  {"text": "Let me talk to a real person, not a bot.", "intent": "contact_human_agent"},
+  {"text": "The signup form keeps rejecting my email address.", "intent": "registration_problems"}
+]
