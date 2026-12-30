@@ -2,7 +2,7 @@
 
 An intelligent customer-support ticket system that classifies, retrieves, cites — and knows when to hand over to a human.
 
-> Status: in progress. Week 1 focuses on the ticket classifier and API skeleton.
+> Status: in progress. Week 1 classifier done; Week 2 RAG drafting is live.
 
 ## Architecture
 
@@ -25,7 +25,7 @@ python scripts/train_classifier.py
 uvicorn app.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs and try `POST /tickets/classify`.
+Then open http://127.0.0.1:8000/docs and try `POST /tickets/classify` and `POST /tickets/draft`.
 
 ## Data
 
@@ -71,6 +71,32 @@ phrasing. This is why the paraphrase set will grow into a proper
 hand-written evaluation set, and why low-confidence tickets are routed
 to humans. Full results: `evals/classifier_comparison.json`, reproduced
 by `scripts/compare_classifiers.py`.
+
+## RAG reply drafting (Week 2)
+
+The knowledge base is 12 fictional help-centre policy documents for
+EchoThreads, a clothing store (`data/kb/`). Questions are embedded with a
+multilingual sentence-transformer, matched by cosine similarity, and
+answered with citations — or escalated to a human when the best match
+scores below the evidence threshold (default 0.35). The drafter sits
+behind an interface: a deterministic template fallback runs without an
+API key, and a real LLM can be plugged in without touching retrieval.
+
+First retrieval evaluation on a 10-question hand-written golden set
+(8 answerable, 2 unanswerable, Chinese and English mixed):
+
+| Metric | Value |
+|---|---|
+| Hit@1 | 0.625 |
+| Hit@3 | 0.75 |
+| Escalation accuracy | 0.5 |
+
+Honest limitations: the golden set is tiny, an English-only embedding
+model scored Chinese questions near zero (hence the multilingual model),
+and near-duplicate policies (returns vs exchanges) still confuse
+retrieval. Growing the golden set to 60 questions and a hybrid
+keyword+vector comparison are next. Full results:
+`evals/rag_retrieval.json`, reproduced by `scripts/eval_rag.py`.
 
 ## Principles
 

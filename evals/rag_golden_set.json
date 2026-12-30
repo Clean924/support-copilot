@@ -1,0 +1,12 @@
+[
+  {"question": "我买了一条裤子，但是发现不合身，我可以换尺码吗", "expected_doc": "03-exchanges.md", "answerable": true, "source": "user"},
+  {"question": "有没有优惠券？", "expected_doc": "11-coupons.md", "answerable": true, "source": "user"},
+  {"question": "我之前买的一个版型我很喜欢，但是现在在店铺主页找不到了，还有吗？", "expected_doc": null, "answerable": false, "source": "user"},
+  {"question": "包邮吗？", "expected_doc": "04-shipping-fees.md", "answerable": true, "source": "user"},
+  {"question": "如何把我的账号信息修改一下？", "expected_doc": "12-account-privacy.md", "answerable": true, "source": "user"},
+  {"question": "I bought a jacket 10 days ago, can I still return it?", "expected_doc": "01-returns.md", "answerable": true, "source": "echo"},
+  {"question": "How long until my refund shows up after you receive my return?", "expected_doc": "02-refunds.md", "answerable": true, "source": "echo"},
+  {"question": "I need this dress for a wedding this weekend, how fast can you deliver?", "expected_doc": "05-delivery-times.md", "answerable": true, "source": "echo"},
+  {"question": "Do you ship to Malaysia and who pays the customs tax?", "expected_doc": "06-international-shipping.md", "answerable": true, "source": "echo"},
+  {"question": "Can I pay in monthly installments?", "expected_doc": null, "answerable": false, "source": "echo"}
+]
