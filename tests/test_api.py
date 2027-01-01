@@ -1,3 +1,6 @@
+import tempfile
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.main import create_app
@@ -14,7 +17,8 @@ class FakeClassifier:
         }
 
 
-client = TestClient(create_app(classifier=FakeClassifier()))
+client = TestClient(create_app(classifier=FakeClassifier(),
+                               database_path=Path(tempfile.mkdtemp()) / 'test.db'))
 
 
 def test_health():
