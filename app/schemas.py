@@ -6,6 +6,7 @@ class ClassifyRequest(BaseModel):
 
 
 class ClassifyResponse(BaseModel):
+    ticket_id: int | None = None
     category: str
     intent: str
     confidence: float
@@ -23,8 +24,29 @@ class RetrievedDoc(BaseModel):
 
 
 class DraftResponse(BaseModel):
+    ticket_id: int | None = None
     draft: str | None
     citations: list[str]
     needs_human_review: bool
     review_reasons: list[str]
     retrieved: list[RetrievedDoc]
+
+
+class TicketRecord(BaseModel):
+    id: int
+    kind: str
+    text: str
+    category: str | None = None
+    intent: str | None = None
+    confidence: float | None = None
+    draft: str | None = None
+    citations: list[str] = []
+    retrieved: list[RetrievedDoc] = []
+    needs_human_review: bool
+    review_reasons: list[str] = []
+    helpful: bool | None = None
+    created_at: str
+
+
+class FeedbackRequest(BaseModel):
+    helpful: bool
