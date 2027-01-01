@@ -1,221 +1,664 @@
 {
   "questions": 10,
   "answerable": 8,
+  "unanswerable": 2,
+  "min_score": 0.35,
+  "keyword_min_score": 1.0,
   "hit_at_1": 0.625,
   "hit_at_3": 0.75,
-  "unanswerable": 2,
   "escalation_accuracy": 0.5,
-  "min_score": 0.35,
-  "rows": [
-    {
-      "question": "我买了一条裤子，但是发现不合身，我可以换尺码吗",
-      "expected_doc": "03-exchanges.md",
-      "answerable": true,
-      "source": "user",
-      "retrieved": [
+  "methods": {
+    "vector": {
+      "hit_at_1": 0.625,
+      "hit_at_3": 0.75,
+      "escalation_accuracy": 0.5,
+      "rows": [
         {
-          "doc_id": "07-quality-guarantee.md",
-          "score": 0.4595
+          "question": "我买了一条裤子，但是发现不合身，我可以换尺码吗",
+          "expected_doc": "03-exchanges.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.4595
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.2662
+            },
+            {
+              "doc_id": "08-repairs.md",
+              "score": 0.1607
+            }
+          ],
+          "needs_human_review": false
         },
         {
-          "doc_id": "01-returns.md",
-          "score": 0.2662
+          "question": "有没有优惠券？",
+          "expected_doc": "11-coupons.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "11-coupons.md",
+              "score": 0.4381
+            },
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 0.3624
+            },
+            {
+              "doc_id": "09-order-cancellation.md",
+              "score": 0.3404
+            }
+          ],
+          "needs_human_review": false
         },
         {
-          "doc_id": "08-repairs.md",
-          "score": 0.1607
+          "question": "我之前买的一个版型我很喜欢，但是现在在店铺主页找不到了，还有吗？",
+          "expected_doc": null,
+          "answerable": false,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "11-coupons.md",
+              "score": 0.2538
+            },
+            {
+              "doc_id": "10-address-changes.md",
+              "score": 0.2333
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.2238
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "包邮吗？",
+          "expected_doc": "04-shipping-fees.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "10-address-changes.md",
+              "score": 0.3322
+            },
+            {
+              "doc_id": "09-order-cancellation.md",
+              "score": 0.3126
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.3038
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "如何把我的账号信息修改一下？",
+          "expected_doc": "12-account-privacy.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "12-account-privacy.md",
+              "score": 0.4247
+            },
+            {
+              "doc_id": "10-address-changes.md",
+              "score": 0.3828
+            },
+            {
+              "doc_id": "08-repairs.md",
+              "score": 0.2461
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "I bought a jacket 10 days ago, can I still return it?",
+          "expected_doc": "01-returns.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.534
+            },
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.3792
+            },
+            {
+              "doc_id": "08-repairs.md",
+              "score": 0.3294
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "How long until my refund shows up after you receive my return?",
+          "expected_doc": "02-refunds.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.8192
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.7099
+            },
+            {
+              "doc_id": "09-order-cancellation.md",
+              "score": 0.6226
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "I need this dress for a wedding this weekend, how fast can you deliver?",
+          "expected_doc": "05-delivery-times.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.2878
+            },
+            {
+              "doc_id": "05-delivery-times.md",
+              "score": 0.2548
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.1967
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "Do you ship to Malaysia and who pays the customs tax?",
+          "expected_doc": "06-international-shipping.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "06-international-shipping.md",
+              "score": 0.5497
+            },
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 0.413
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.3497
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "Can I pay in monthly installments?",
+          "expected_doc": null,
+          "answerable": false,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 0.3737
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.333
+            },
+            {
+              "doc_id": "11-coupons.md",
+              "score": 0.313
+            }
+          ],
+          "needs_human_review": false
         }
-      ],
-      "needs_human_review": false
+      ]
     },
-    {
-      "question": "有没有优惠券？",
-      "expected_doc": "11-coupons.md",
-      "answerable": true,
-      "source": "user",
-      "retrieved": [
+    "keyword_bm25": {
+      "hit_at_1": 0.375,
+      "hit_at_3": 0.625,
+      "escalation_accuracy": 0.5,
+      "rows": [
         {
-          "doc_id": "11-coupons.md",
-          "score": 0.4381
+          "question": "我买了一条裤子，但是发现不合身，我可以换尺码吗",
+          "expected_doc": "03-exchanges.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.0
+            }
+          ],
+          "needs_human_review": true
         },
         {
-          "doc_id": "04-shipping-fees.md",
-          "score": 0.3624
+          "question": "有没有优惠券？",
+          "expected_doc": "11-coupons.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.0
+            }
+          ],
+          "needs_human_review": true
         },
         {
-          "doc_id": "09-order-cancellation.md",
-          "score": 0.3404
+          "question": "我之前买的一个版型我很喜欢，但是现在在店铺主页找不到了，还有吗？",
+          "expected_doc": null,
+          "answerable": false,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.0
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "包邮吗？",
+          "expected_doc": "04-shipping-fees.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.0
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "如何把我的账号信息修改一下？",
+          "expected_doc": "12-account-privacy.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.0
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "I bought a jacket 10 days ago, can I still return it?",
+          "expected_doc": "01-returns.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 4.2677
+            },
+            {
+              "doc_id": "11-coupons.md",
+              "score": 3.9125
+            },
+            {
+              "doc_id": "08-repairs.md",
+              "score": 3.7175
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "How long until my refund shows up after you receive my return?",
+          "expected_doc": "02-refunds.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "02-refunds.md",
+              "score": 9.2264
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 5.885
+            },
+            {
+              "doc_id": "09-order-cancellation.md",
+              "score": 3.4191
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "I need this dress for a wedding this weekend, how fast can you deliver?",
+          "expected_doc": "05-delivery-times.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "02-refunds.md",
+              "score": 4.5618
+            },
+            {
+              "doc_id": "05-delivery-times.md",
+              "score": 2.976
+            },
+            {
+              "doc_id": "12-account-privacy.md",
+              "score": 2.327
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "Do you ship to Malaysia and who pays the customs tax?",
+          "expected_doc": "06-international-shipping.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "06-international-shipping.md",
+              "score": 6.6558
+            },
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 2.7331
+            },
+            {
+              "doc_id": "11-coupons.md",
+              "score": 2.4976
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "Can I pay in monthly installments?",
+          "expected_doc": null,
+          "answerable": false,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 1.9596
+            },
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 1.7332
+            },
+            {
+              "doc_id": "12-account-privacy.md",
+              "score": 1.2181
+            }
+          ],
+          "needs_human_review": false
         }
-      ],
-      "needs_human_review": false
+      ]
     },
-    {
-      "question": "我之前买的一个版型我很喜欢，但是现在在店铺主页找不到了，还有吗？",
-      "expected_doc": null,
-      "answerable": false,
-      "source": "user",
-      "retrieved": [
+    "hybrid_rrf": {
+      "hit_at_1": 0.75,
+      "hit_at_3": 0.75,
+      "escalation_accuracy": 0.5,
+      "rows": [
         {
-          "doc_id": "11-coupons.md",
-          "score": 0.2538
+          "question": "我买了一条裤子，但是发现不合身，我可以换尺码吗",
+          "expected_doc": "03-exchanges.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0325
+            },
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": false
         },
         {
-          "doc_id": "10-address-changes.md",
-          "score": 0.2333
+          "question": "有没有优惠券？",
+          "expected_doc": "11-coupons.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "11-coupons.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": false
         },
         {
-          "doc_id": "01-returns.md",
-          "score": 0.2238
+          "question": "我之前买的一个版型我很喜欢，但是现在在店铺主页找不到了，还有吗？",
+          "expected_doc": null,
+          "answerable": false,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "11-coupons.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "10-address-changes.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "包邮吗？",
+          "expected_doc": "04-shipping-fees.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "10-address-changes.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "09-order-cancellation.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": true
+        },
+        {
+          "question": "如何把我的账号信息修改一下？",
+          "expected_doc": "12-account-privacy.md",
+          "answerable": true,
+          "source": "user",
+          "retrieved": [
+            {
+              "doc_id": "12-account-privacy.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "10-address-changes.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "I bought a jacket 10 days ago, can I still return it?",
+          "expected_doc": "01-returns.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0328
+            },
+            {
+              "doc_id": "08-repairs.md",
+              "score": 0.0317
+            },
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "How long until my refund shows up after you receive my return?",
+          "expected_doc": "02-refunds.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0328
+            },
+            {
+              "doc_id": "01-returns.md",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "09-order-cancellation.md",
+              "score": 0.0317
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "I need this dress for a wedding this weekend, how fast can you deliver?",
+          "expected_doc": "05-delivery-times.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "05-delivery-times.md",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0164
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "Do you ship to Malaysia and who pays the customs tax?",
+          "expected_doc": "06-international-shipping.md",
+          "answerable": true,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "06-international-shipping.md",
+              "score": 0.0328
+            },
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 0.0161
+            },
+            {
+              "doc_id": "07-quality-guarantee.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": false
+        },
+        {
+          "question": "Can I pay in monthly installments?",
+          "expected_doc": null,
+          "answerable": false,
+          "source": "echo",
+          "retrieved": [
+            {
+              "doc_id": "04-shipping-fees.md",
+              "score": 0.0325
+            },
+            {
+              "doc_id": "03-exchanges.md",
+              "score": 0.0164
+            },
+            {
+              "doc_id": "02-refunds.md",
+              "score": 0.0161
+            }
+          ],
+          "needs_human_review": false
         }
-      ],
-      "needs_human_review": true
-    },
-    {
-      "question": "包邮吗？",
-      "expected_doc": "04-shipping-fees.md",
-      "answerable": true,
-      "source": "user",
-      "retrieved": [
-        {
-          "doc_id": "10-address-changes.md",
-          "score": 0.3322
-        },
-        {
-          "doc_id": "09-order-cancellation.md",
-          "score": 0.3126
-        },
-        {
-          "doc_id": "01-returns.md",
-          "score": 0.3038
-        }
-      ],
-      "needs_human_review": true
-    },
-    {
-      "question": "如何把我的账号信息修改一下？",
-      "expected_doc": "12-account-privacy.md",
-      "answerable": true,
-      "source": "user",
-      "retrieved": [
-        {
-          "doc_id": "12-account-privacy.md",
-          "score": 0.4247
-        },
-        {
-          "doc_id": "10-address-changes.md",
-          "score": 0.3828
-        },
-        {
-          "doc_id": "08-repairs.md",
-          "score": 0.2461
-        }
-      ],
-      "needs_human_review": false
-    },
-    {
-      "question": "I bought a jacket 10 days ago, can I still return it?",
-      "expected_doc": "01-returns.md",
-      "answerable": true,
-      "source": "echo",
-      "retrieved": [
-        {
-          "doc_id": "01-returns.md",
-          "score": 0.534
-        },
-        {
-          "doc_id": "07-quality-guarantee.md",
-          "score": 0.3792
-        },
-        {
-          "doc_id": "08-repairs.md",
-          "score": 0.3294
-        }
-      ],
-      "needs_human_review": false
-    },
-    {
-      "question": "How long until my refund shows up after you receive my return?",
-      "expected_doc": "02-refunds.md",
-      "answerable": true,
-      "source": "echo",
-      "retrieved": [
-        {
-          "doc_id": "02-refunds.md",
-          "score": 0.8192
-        },
-        {
-          "doc_id": "01-returns.md",
-          "score": 0.7099
-        },
-        {
-          "doc_id": "09-order-cancellation.md",
-          "score": 0.6226
-        }
-      ],
-      "needs_human_review": false
-    },
-    {
-      "question": "I need this dress for a wedding this weekend, how fast can you deliver?",
-      "expected_doc": "05-delivery-times.md",
-      "answerable": true,
-      "source": "echo",
-      "retrieved": [
-        {
-          "doc_id": "07-quality-guarantee.md",
-          "score": 0.2878
-        },
-        {
-          "doc_id": "05-delivery-times.md",
-          "score": 0.2548
-        },
-        {
-          "doc_id": "01-returns.md",
-          "score": 0.1967
-        }
-      ],
-      "needs_human_review": true
-    },
-    {
-      "question": "Do you ship to Malaysia and who pays the customs tax?",
-      "expected_doc": "06-international-shipping.md",
-      "answerable": true,
-      "source": "echo",
-      "retrieved": [
-        {
-          "doc_id": "06-international-shipping.md",
-          "score": 0.5497
-        },
-        {
-          "doc_id": "04-shipping-fees.md",
-          "score": 0.413
-        },
-        {
-          "doc_id": "03-exchanges.md",
-          "score": 0.3497
-        }
-      ],
-      "needs_human_review": false
-    },
-    {
-      "question": "Can I pay in monthly installments?",
-      "expected_doc": null,
-      "answerable": false,
-      "source": "echo",
-      "retrieved": [
-        {
-          "doc_id": "04-shipping-fees.md",
-          "score": 0.3737
-        },
-        {
-          "doc_id": "02-refunds.md",
-          "score": 0.333
-        },
-        {
-          "doc_id": "11-coupons.md",
-          "score": 0.313
-        }
-      ],
-      "needs_human_review": false
+      ]
     }
-  ]
+  },
+  "note": "Golden set is only 10 hand-written questions (8 answerable, 2 unanswerable, Chinese/English mixed) against an English knowledge base, so keyword BM25 is expected to struggle on Chinese questions and all numbers are directional only. Growing the set to 60 questions is on the roadmap."
 }
